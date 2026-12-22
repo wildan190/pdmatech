@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import {
@@ -151,16 +152,15 @@ const Header = ({ dictionary, lang }: HeaderProps) => {
       <div className="container flex h-16 md:h-[72px] items-center justify-between gap-4">
         {/* Brand */}
         <Link href={`/${lang}`} className="flex items-center gap-2.5 shrink-0 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-            <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M4 17V7l4.5 5L13 7v10M16.5 17V7h2.5a3 3 0 0 1 0 6h-2.5"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-1 shadow-sm ring-1 ring-border/60 transition-transform group-hover:scale-105 overflow-hidden">
+            <Image
+              src="/logo.png"
+              alt="Micro Padma Nusantara"
+              width={32}
+              height={32}
+              className="h-full w-full object-contain"
+              priority
+            />
           </div>
           <div className="leading-none">
             <div className="font-bold font-headline text-base tracking-tight text-foreground">
