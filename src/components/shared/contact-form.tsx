@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { submitInquiry } from '@/app/cms/inquiries/actions';
 import { useToast } from '@/hooks/use-toast';
 import { CheckCircle2, Loader2 } from 'lucide-react';
@@ -129,6 +130,39 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
     });
   }
 
+  const industryOptions: string[] = dictionary.form.industryOptions || [
+    'Construction',
+    'Travel & Tourism',
+    'Hospitality',
+    'Retail',
+    'Distribution & Logistics',
+    'Education',
+    'Other',
+  ];
+
+  const serviceOptions: string[] = dictionary.form.serviceOptions || [
+    'Website Development',
+    'Custom Software & Apps',
+    'Business Systems (ERP / CRM / POS)',
+    'ICT & IoT Solutions',
+    'Digital Consultation & Audit',
+  ];
+
+  const budgetOptions: string[] = dictionary.form.budgetOptions || [
+    '< $2,000',
+    '$2,000 – $5,000',
+    '$5,000 – $15,000',
+    '> $15,000',
+    'To be discussed',
+  ];
+
+  const timelineOptions: string[] = dictionary.form.timelineOptions || [
+    'Immediate (< 1 month)',
+    '1 – 3 months',
+    '3 – 6 months',
+    'Just exploring',
+  ];
+
   return (
     <Card className="max-w-3xl mx-auto bg-card/90 backdrop-blur-sm border shadow-lg">
       <CardContent className="pt-6">
@@ -163,7 +197,7 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                       <Input
                         autoComplete="name"
                         placeholder={dictionary.form.namePlaceholder}
-                        className="min-h-12 text-base"
+                        className="h-12 text-base"
                         {...field}
                         disabled={isPending}
                       />
@@ -183,7 +217,7 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                       <Input
                         autoComplete="organization"
                         placeholder={dictionary.form.companyPlaceholder}
-                        className="min-h-12 text-base"
+                        className="h-12 text-base"
                         {...field}
                         disabled={isPending}
                       />
@@ -209,7 +243,7 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder={dictionary.form.emailPlaceholder}
-                        className="min-h-12 text-base"
+                        className="h-12 text-base"
                         {...field}
                         disabled={isPending}
                       />
@@ -233,7 +267,7 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                         inputMode="tel"
                         autoComplete="tel"
                         placeholder={dictionary.form.whatsappPlaceholder}
-                        className="min-h-12 text-base"
+                        className="h-12 text-base"
                         {...field}
                         disabled={isPending}
                       />
@@ -249,29 +283,24 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{dictionary.form.industry}</FormLabel>
-                    <FormControl>
-                      <select
-                        value={field.value || ''}
-                        onChange={(e) => field.onChange(e.target.value)}
-                        className="w-full min-h-12 px-3 rounded-md border border-input bg-background text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        disabled={isPending}
-                      >
-                        <option value="">{dictionary.form.industryPlaceholder || 'Select an industry'}</option>
-                        {(dictionary.form.industryOptions || [
-                          'Construction',
-                          'Travel & Tourism',
-                          'Hospitality',
-                          'Retail',
-                          'Distribution & Logistics',
-                          'Education',
-                          'Other',
-                        ]).map((option: string) => (
-                          <option key={option} value={option}>
+                    <Select
+                      value={field.value || ''}
+                      onValueChange={field.onChange}
+                      disabled={isPending}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base bg-background">
+                          <SelectValue placeholder={dictionary.form.industryPlaceholder || 'Select an industry'} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {industryOptions.map((option) => (
+                          <SelectItem key={option} value={option}>
                             {option}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
-                    </FormControl>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -283,27 +312,24 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{dictionary.form.serviceRequired || 'Service Required'}</FormLabel>
-                    <FormControl>
-                      <select
-                        value={field.value || ''}
-                        onChange={(e) => field.onChange(e.target.value)}
-                        className="w-full min-h-12 px-3 rounded-md border border-input bg-background text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        disabled={isPending}
-                      >
-                        <option value="">{dictionary.form.servicePlaceholder || 'Select primary service'}</option>
-                        {(dictionary.form.serviceOptions || [
-                          'Website Development',
-                          'Custom Software & Apps',
-                          'Business Systems (ERP / CRM / POS)',
-                          'ICT & IoT Solutions',
-                          'Digital Consultation & Audit',
-                        ]).map((option: string) => (
-                          <option key={option} value={option}>
+                    <Select
+                      value={field.value || ''}
+                      onValueChange={field.onChange}
+                      disabled={isPending}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base bg-background">
+                          <SelectValue placeholder={dictionary.form.servicePlaceholder || 'Select primary service'} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {serviceOptions.map((option) => (
+                          <SelectItem key={option} value={option}>
                             {option}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
-                    </FormControl>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -315,27 +341,24 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{dictionary.form.budget || 'Estimated Budget (Optional)'}</FormLabel>
-                    <FormControl>
-                      <select
-                        value={field.value || ''}
-                        onChange={(e) => field.onChange(e.target.value)}
-                        className="w-full min-h-12 px-3 rounded-md border border-input bg-background text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        disabled={isPending}
-                      >
-                        <option value="">{dictionary.form.budgetPlaceholder || 'Select budget range (optional)'}</option>
-                        {(dictionary.form.budgetOptions || [
-                          '< $2,000',
-                          '$2,000 – $5,000',
-                          '$5,000 – $15,000',
-                          '> $15,000',
-                          'To be discussed',
-                        ]).map((option: string) => (
-                          <option key={option} value={option}>
+                    <Select
+                      value={field.value || ''}
+                      onValueChange={field.onChange}
+                      disabled={isPending}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base bg-background">
+                          <SelectValue placeholder={dictionary.form.budgetPlaceholder || 'Select budget range (optional)'} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {budgetOptions.map((option) => (
+                          <SelectItem key={option} value={option}>
                             {option}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
-                    </FormControl>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -347,26 +370,24 @@ const ContactForm = ({ dictionary }: ContactFormProps) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{dictionary.form.timeline || 'Expected Timeline (Optional)'}</FormLabel>
-                    <FormControl>
-                      <select
-                        value={field.value || ''}
-                        onChange={(e) => field.onChange(e.target.value)}
-                        className="w-full min-h-12 px-3 rounded-md border border-input bg-background text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        disabled={isPending}
-                      >
-                        <option value="">{dictionary.form.timelinePlaceholder || 'Select timeline (optional)'}</option>
-                        {(dictionary.form.timelineOptions || [
-                          'Immediate (< 1 month)',
-                          '1 – 3 months',
-                          '3 – 6 months',
-                          'Just exploring',
-                        ]).map((option: string) => (
-                          <option key={option} value={option}>
+                    <Select
+                      value={field.value || ''}
+                      onValueChange={field.onChange}
+                      disabled={isPending}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base bg-background">
+                          <SelectValue placeholder={dictionary.form.timelinePlaceholder || 'Select timeline (optional)'} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {timelineOptions.map((option) => (
+                          <SelectItem key={option} value={option}>
                             {option}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
-                    </FormControl>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
