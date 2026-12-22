@@ -7,11 +7,20 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 const DATABASE_NAME = 'mpn_cms';
 const COLLECTION_NAME = 'brochures';
 
+export type BrochureDoc = {
+  title: string;
+  lang: string;
+  fileData: string;
+  fileName: string;
+  fileSize: number;
+  createdAt: string;
+};
+
 export async function getBrochures() {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const brochures = await db.collection(COLLECTION_NAME).find({}).sort({ createdAt: -1 }).toArray();
+    const brochures = await db.collection<BrochureDoc>(COLLECTION_NAME).find({}).sort({ createdAt: -1 }).toArray();
     return brochures.map(item => ({
       ...item,
       _id: item._id.toString(),
@@ -57,7 +66,7 @@ export async function createBrochure(formData: FormData) {
     createdAt: new Date().toISOString(),
   });
 
-  revalidateTag('brochures');
+  revalidateTag('brochures', 'max');
   revalidatePath('/[lang]/insight/brochure', 'page');
   revalidatePath('/cms/brochures');
 }
@@ -67,7 +76,7 @@ export async function deleteBrochure(id: string) {
   const db = client.db(DATABASE_NAME);
   await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
   
-  revalidateTag('brochures');
+  revalidateTag('brochures', 'max');
   revalidatePath('/[lang]/insight/brochure', 'page');
   revalidatePath('/cms/brochures');
 }
@@ -76,7 +85,7 @@ export async function getLatestBrochure(lang: string) {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const brochure = await db.collection(COLLECTION_NAME)
+    const brochure = await db.collection<BrochureDoc>(COLLECTION_NAME)
       .findOne({ lang }, { sort: { createdAt: -1 } });
     
     if (!brochure) return null;

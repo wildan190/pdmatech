@@ -70,15 +70,22 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl);
   }
   
-  // If we have a locale, just continue
-  return NextResponse.next({
+  // If we have a locale, attach Content-Language and continue
+  const activeLocale = i18n.locales.find(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+  );
+  const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   });
+  if (activeLocale) {
+    response.headers.set('Content-Language', activeLocale);
+  }
+  return response;
 }
 
 export const config = {
-  // Matcher ignoring `/_next/`, `/api/`, and files with extensions (e.g. .jpg, .png, .svg)
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sw.js|.*\\..*).*)'],
+  // Matcher ignoring `/_next/`, `/api/`, metadata routes, and files with extensions
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|.*\\..*).*)'],
 };

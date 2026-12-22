@@ -63,7 +63,7 @@ export async function deleteNavLink(id: string) {
     const result = await db.collection('navigation').deleteOne({ _id: new ObjectId(id) });
     
     revalidatePath('/', 'layout');
-    revalidateTag('custom-pages'); // Force nav update for pages
+    revalidateTag('custom-pages', 'max'); // Force nav update for pages
     
     return { success: result.deletedCount > 0 };
   } catch (e) {

@@ -15,12 +15,21 @@ type JobDetailPageProps = {
   params: Promise<{ lang: Locale; id: string }>;
 };
 
+type JobDoc = {
+  title: string;
+  position: string;
+  salary: string;
+  description: string;
+  experience: string;
+  skills: string;
+};
+
 async function getJob(id: string) {
   try {
     if (!id || id.length !== 24) return null;
     const client = await clientPromise;
     const db = client.db('mpn_cms');
-    const job = await db.collection('jobs').findOne({ _id: new ObjectId(id) });
+    const job = await db.collection<JobDoc>('jobs').findOne({ _id: new ObjectId(id) });
     if (!job) return null;
     return { ...job, _id: job._id.toString() };
   } catch (e) {

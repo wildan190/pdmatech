@@ -1,11 +1,17 @@
-
 {
     "navigation": {
         "aboutUs": "About Us",
         "ictSolutions": "ICT Solutions",
         "program": "Program",
         "insight": "Insight",
-        "contactUs": "Contact Us"
+        "contactUs": "Contact",
+        "home": "Home",
+        "solutions": "Solutions",
+        "industries": "Industries",
+        "portfolio": "Portfolio",
+        "insights": "Insights",
+        "howWeWork": "How We Work",
+        "consultCta": "Discuss Your Project"
     },
     "aboutUsSubMenu": {
         "company": {
@@ -19,6 +25,10 @@
         "privacy": {
             "title": "Privacy Policy",
             "description": "How we protect your data and privacy."
+        },
+        "howWeWork": {
+            "title": "How We Work",
+            "description": "Our structured delivery process from discovery to ongoing support."
         }
     },
     "ictSolutionsSubMenu": {
@@ -81,10 +91,10 @@
     "homePage": {
         "hero": {
             "slide1": {
-                "headline": "Pioneering Future-Ready ICT & IoT Solutions",
-                "subheadline": "We are Micro Padma Nusantara, empowering businesses with innovative technology for a connected and intelligent world.",
-                "cta1": "Explore Our Solutions",
-                "cta2": "Get a Quote"
+                "headline": "Digital Solutions Built Around Your Business",
+                "subheadline": "Custom websites, software development, business systems, ICT, and IoT solutions tailored to your operational needs.",
+                "cta1": "Discuss Your Project",
+                "cta2": "Explore Our Solutions"
             },
             "slide2": {
                 "headline": "Simplify Process. Maximize Productivity",
@@ -158,8 +168,8 @@
             ]
         },
         "contact": {
-            "headline": "Do You Have a Project?",
-            "subheadline": "We’re Here To Help",
+            "headline": "Let's Discuss Your Project",
+            "subheadline": "Share your operational goals and our team will help design the right digital solution.",
             "form": {
                 "name": "Full Name",
                 "namePlaceholder": "John Doe",
@@ -172,14 +182,14 @@
                 "industry": "Industry",
                 "industryPlaceholder": "Select an industry",
                 "industryOptions": [
-                    "Technology",
-                    "Finance",
+                    "Construction",
+                    "Travel & Tourism",
+                    "Hospitality",
+                    "Retail",
+                    "Distribution & Logistics",
+                    "Education",
                     "Healthcare",
                     "Manufacturing",
-                    "Retail",
-                    "Education",
-                    "Government",
-                    "Non-profit",
                     "Other"
                 ],
                 "message": "Your Message",
@@ -194,7 +204,33 @@
                     "Looking for consultation",
                     "Other"
                 ],
-                "submit": "Start Your Transformation"
+                "submit": "Discuss Your Project",
+                "serviceRequired": "Service Required",
+                "servicePlaceholder": "Select primary service",
+                "serviceOptions": [
+                    "Website Development",
+                    "Custom Software & Apps",
+                    "Business Systems (ERP / CRM / POS)",
+                    "ICT & IoT Solutions",
+                    "Digital Consultation & Audit"
+                ],
+                "budget": "Estimated Budget (Optional)",
+                "budgetPlaceholder": "Select budget range (optional)",
+                "budgetOptions": [
+                    "< $2,000",
+                    "$2,000 – $5,000",
+                    "$5,000 – $15,000",
+                    "> $15,000",
+                    "To be discussed"
+                ],
+                "timeline": "Expected Timeline (Optional)",
+                "timelinePlaceholder": "Select timeline (optional)",
+                "timelineOptions": [
+                    "Immediate (< 1 month)",
+                    "1 – 3 months",
+                    "3 – 6 months",
+                    "Just exploring"
+                ]
             }
         }
     },
@@ -825,5 +861,141 @@
             "description": "Every challenge is an opportunity for innovation. Let's discuss how we can tailor a solution for your unique business needs.",
             "button": "Contact Our Experts"
         }
+    },
+    "industriesPage": {
+        "breadcrumb": "Industries",
+        "badge": "INDUSTRY SOLUTIONS",
+        "title": "Digital Solutions Tailored to Your Industry",
+        "description": "Every industry faces distinct operational bottlenecks. We build practical software, web, and IoT systems aligned with how your teams actually work.",
+        "ctaPrimary": "Discuss Your Industry Needs",
+        "ctaDemo": "Request System Demo",
+        "deliverablesLabel": "Core Solution Scope:",
+        "problemLabel": "Common Challenge:",
+        "items": [
+            {
+                "id": "construction",
+                "name": "Construction",
+                "tagline": "Centralize project tracking, documents, and field progress.",
+                "problem": "Project updates scattered across chats and spreadsheets make it hard for leadership to track field progress and tender documentation.",
+                "solution": "Credible company profile websites paired with project catalogs, document control, progress monitoring, and operational dashboards.",
+                "deliverables": [
+                    "Company Profile & Project Catalog",
+                    "Document & Contract Management",
+                    "Work Progress Monitoring",
+                    "Operational Dashboard"
+                ]
+            },
+            {
+                "id": "travel",
+                "name": "Travel & Tourism",
+                "tagline": "Increase direct bookings and automate customer follow-ups.",
+                "problem": "Heavy reliance on third-party OTAs and manual booking spreadsheets reduces margins and slows customer response times.",
+                "solution": "Direct booking websites integrated with reservation management and CRM to manage tour packages, schedules, and repeat travelers.",
+                "deliverables": [
+                    "Online Booking Platform",
+                    "Reservation & Package Scheduling",
+                    "Customer CRM & Follow-up Automation",
+                    "Digital Payment Integration"
+                ]
+            },
+            {
+                "id": "hospitality",
+                "name": "Hospitality",
+                "tagline": "Streamline hotel operations from reservation to guest checkout.",
+                "problem": "Syncing room availability, check-ins, housekeeping, and occupancy reports across departments often causes delays.",
+                "solution": "Unified hotel management systems featuring direct reservations, room inventory, billing, and real-time occupancy analytics.",
+                "deliverables": [
+                    "Hotel Management System (PMS)",
+                    "Direct Booking Engine",
+                    "Room & Housekeeping Management",
+                    "Occupancy & Revenue Reports"
+                ]
+            },
+            {
+                "id": "retail",
+                "name": "Retail",
+                "tagline": "Unify checkout, multi-branch inventory, and customer loyalty.",
+                "problem": "Stock discrepancies between warehouse and store counters plus delayed sales data hinder smart restocking decisions.",
+                "solution": "Modern POS connected directly to real-time inventory and CRM so you can track sales, stock movement, and repeat buyers.",
+                "deliverables": [
+                    "Multi-Branch Point of Sale (POS)",
+                    "Real-Time Inventory Control",
+                    "CRM & Loyalty Programs",
+                    "Sales & Margin Analytics"
+                ]
+            },
+            {
+                "id": "distribution",
+                "name": "Distribution",
+                "tagline": "Control supply chains, warehouse stock, and B2B deliveries.",
+                "problem": "Disconnected field sales orders, warehouse stock, and invoicing lead to fulfillment errors and delayed deliveries.",
+                "solution": "Integrated ERP and Supply Chain Management (SCM) connecting procurement, warehouse batches, delivery tracking, and B2B billing.",
+                "deliverables": [
+                    "Integrated ERP & SCM System",
+                    "Warehouse & Batch Stock Control",
+                    "B2B Order Portal & Field Sales App",
+                    "Delivery & Invoicing Tracking"
+                ]
+            },
+            {
+                "id": "education",
+                "name": "Education",
+                "tagline": "Modernize school administration and digital learning.",
+                "problem": "Academic records, attendance, tuition billing, and learning materials are often fragmented across disconnected tools.",
+                "solution": "Unified school management and learning platform connecting administrators, teachers, students, and parents.",
+                "deliverables": [
+                    "School Management System",
+                    "Learning Management Platform (LMS)",
+                    "Parent Portal & Tuition Billing",
+                    "Academic & Attendance Dashboard"
+                ]
+            }
+        ]
+    },
+    "howWeWorkPage": {
+        "breadcrumb": "How We Work",
+        "badge": "DELIVERY PROCESS",
+        "title": "How We Partner With B2B Teams",
+        "description": "Every engagement follows a transparent, milestone-driven process designed to reduce risk and deliver measurable operational value.",
+        "ctaTitle": "Ready to Start Your Discovery Session?",
+        "ctaDescription": "Schedule an initial consultation with our team to map your requirements, scope, and implementation roadmap.",
+        "ctaButton": "Discuss Your Project",
+        "steps": [
+            {
+                "step": "01",
+                "title": "Discovery & Consultation",
+                "description": "Understanding your business model, operational bottlenecks, user roles, and measurable goals."
+            },
+            {
+                "step": "02",
+                "title": "Requirement Analysis",
+                "description": "Mapping functional requirements, existing system integrations, data flows, and feature priorities."
+            },
+            {
+                "step": "03",
+                "title": "Solution Planning",
+                "description": "Defining system architecture, UI/UX wireframes, phased implementation plan, timeline, and budget."
+            },
+            {
+                "step": "04",
+                "title": "Design & Development",
+                "description": "Iterative development of your website, custom software, business system, or IoT solution with regular demos."
+            },
+            {
+                "step": "05",
+                "title": "Testing & Quality Assurance",
+                "description": "Functional testing, security checks, mobile performance tuning, and User Acceptance Testing (UAT)."
+            },
+            {
+                "step": "06",
+                "title": "Deployment",
+                "description": "Production launch including server setup, domain & SSL, technical SEO, and team onboarding."
+            },
+            {
+                "step": "07",
+                "title": "Support & Maintenance",
+                "description": "Post-launch monitoring, system maintenance, security updates, and continuous improvements as you grow."
+            }
+        ]
     }
 }

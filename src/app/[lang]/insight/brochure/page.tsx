@@ -10,11 +10,12 @@ import { getDictionary } from '@/lib/dictionaries';
 import ParallaxImage from '@/components/shared/parallax-image';
 import { getLatestBrochure } from '@/app/cms/brochures/actions';
 
-const baseUrl = 'https://mpnsolutions.my.id';
+import { buildLocalizedAlternates } from '@/lib/seo';
+
 const path = '/insight/brochure';
 
-export async function generateMetadata({ params }: { params: { lang: Locale } }): Promise<Metadata> {
-  const lang = params.lang;
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
   const pageDict = dictionary.brochurePage;
   const title = pageDict.breadcrumb;
@@ -22,14 +23,12 @@ export async function generateMetadata({ params }: { params: { lang: Locale } })
   return {
     title,
     description: 'Explore the official brochure of Micro Padma Nusantara. Discover our innovative ICT and IoT solutions.',
-    alternates: {
-      canonical: `${baseUrl}/${lang}${path}`,
-    },
+    alternates: buildLocalizedAlternates({ lang, path }),
   };
 }
 
-export default async function BrochurePage({ params }: { params: { lang: Locale }}) {
-  const lang = params.lang;
+export default async function BrochurePage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
   const pageDict = dictionary.brochurePage;
   const commonDict = dictionary.common;

@@ -14,8 +14,12 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Micro Padma Nusantara - ICT & IoT Solutions Indonesia',
-  description: 'Leading ICT and IoT solutions provider in Indonesia. Transform your business with innovative technology for enterprises, SMEs, and digital transformation.',
+  title: {
+    default: 'Micro Padma Nusantara - B2B Digital, Software, ICT & IoT Solutions',
+    template: '%s | Micro Padma Nusantara',
+  },
+  description:
+    'Custom websites, software development, ERP/CRM business systems, ICT, and IoT solutions tailored to your operational needs.',
   metadataBase: new URL('https://mpnsolutions.my.id'),
   robots: {
     index: true,
@@ -28,28 +32,26 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code', // Replace with actual code from Google Search Console
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   openGraph: {
-    title: 'Micro Padma Nusantara - ICT & IoT Solutions Indonesia',
-    description: 'Leading ICT and IoT solutions provider in Indonesia. Transform your business with innovative technology.',
+    title: 'Micro Padma Nusantara - B2B Digital, Software, ICT & IoT Solutions',
+    description:
+      'Custom websites, software development, ERP/CRM business systems, ICT, and IoT solutions tailored to your operational needs.',
     url: 'https://mpnsolutions.my.id',
     siteName: 'Micro Padma Nusantara',
-    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Micro Padma Nusantara - ICT & IoT Solutions Indonesia',
-    description: 'Leading ICT and IoT solutions provider in Indonesia.',
-  },
-  alternates: {
-    languages: {
-      'en': 'https://mpnsolutions.my.id/en',
-      'id': 'https://mpnsolutions.my.id/id',
-      'zh': 'https://mpnsolutions.my.id/zh',
-    },
+    title: 'Micro Padma Nusantara - B2B Digital, Software, ICT & IoT Solutions',
+    description:
+      'Custom websites, software development, ERP/CRM business systems, ICT, and IoT solutions.',
   },
 };
 

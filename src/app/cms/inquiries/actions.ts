@@ -1,4 +1,3 @@
-
 'use server';
 
 import clientPromise from '@/lib/mongodb';
@@ -8,21 +7,34 @@ import { revalidatePath } from 'next/cache';
 const DATABASE_NAME = 'mpn_cms';
 const COLLECTION_NAME = 'inquiries';
 
-export async function submitInquiry(data: {
+export type InquiryPayload = {
   name: string;
   email: string;
   whatsapp: string;
   company?: string;
   industry?: string;
+  serviceRequired?: string;
+  budget?: string;
+  timeline?: string;
   message: string;
-}) {
+  source?: {
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
+    referrer?: string;
+    landingPage?: string;
+  };
+};
+
+export async function submitInquiry(data: InquiryPayload) {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    
+
     const result = await db.collection(COLLECTION_NAME).insertOne({
       ...data,
       status: 'new',
+      followUpStatus: 'pending',
       createdAt: new Date().toISOString(),
     });
 
@@ -38,17 +50,18 @@ export async function getInquiries() {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const inquiries = await db.collection(COLLECTION_NAME)
+    const inquiries = await db
+      .collection(COLLECTION_NAME)
       .find({})
       .sort({ createdAt: -1 })
       .toArray();
-      
-    return inquiries.map(item => ({
+
+    return inquiries.map((item) => ({
       ...item,
       _id: item._id.toString(),
     }));
   } catch (e) {
-    console.error("Failed to fetch inquiries:", e);
+    console.error('Failed to fetch inquiries:', e);
     return [];
   }
 }

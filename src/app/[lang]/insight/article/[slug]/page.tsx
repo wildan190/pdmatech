@@ -19,12 +19,24 @@ type ArticleDetailPageProps = {
 
 const baseUrl = 'https://mpnsolutions.my.id';
 
+type ArticleDoc = {
+  slug: string;
+  lang: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  keywords?: string;
+  date: string;
+  tags?: string[];
+  image: string;
+};
+
 const getArticleDetail = (slug: string, lang: string) => unstable_cache(
   async () => {
     try {
       const client = await clientPromise;
       const db = client.db('mpn_cms');
-      const article = await db.collection('articles').findOne({ slug, lang });
+      const article = await db.collection<ArticleDoc>('articles').findOne({ slug, lang });
       if (!article) return null;
       
       let imageSrc = article.image;

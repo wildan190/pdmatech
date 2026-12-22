@@ -11,16 +11,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/cms', '/api'],
       },
       {
-        userAgent: 'Googlebot',
-        allow: '/',
-        crawlDelay: 0,
-      },
-      {
         userAgent: ['GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'PerplexityBot'],
         allow: '/',
+        disallow: ['/cms', '/api'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

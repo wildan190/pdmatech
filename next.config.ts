@@ -1,21 +1,9 @@
-
-import {dirname} from 'path';
-import {fileURLToPath} from 'url';
-import type {NextConfig} from 'next';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: __dirname,
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  outputFileTracingRoot: process.cwd(),
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -40,5 +28,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-    

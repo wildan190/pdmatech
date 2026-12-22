@@ -48,7 +48,7 @@ export async function uploadToLibrary(formData: FormData) {
     createdAt: new Date().toISOString(),
   });
 
-  revalidateTag('media');
+  revalidateTag('media', 'max');
   revalidatePath('/cms/media');
   return { success: true, id: result.insertedId.toString(), data };
 }
@@ -59,7 +59,7 @@ export async function deleteFromLibrary(id: string) {
     const db = client.db(DATABASE_NAME);
     await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
     
-    revalidateTag('media');
+    revalidateTag('media', 'max');
     revalidatePath('/cms/media');
     return { success: true };
   } catch (e) {

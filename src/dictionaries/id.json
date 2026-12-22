@@ -1,11 +1,17 @@
-
 {
     "navigation": {
         "aboutUs": "Tentang Kami",
         "ictSolutions": "Solusi ICT",
         "program": "Program",
         "insight": "Wawasan",
-        "contactUs": "Hubungi Kami"
+        "contactUs": "Kontak",
+        "home": "Beranda",
+        "solutions": "Solusi",
+        "industries": "Industri",
+        "portfolio": "Portofolio",
+        "insights": "Wawasan",
+        "howWeWork": "Proses Kerja",
+        "consultCta": "Konsultasikan Proyek Anda"
     },
     "aboutUsSubMenu": {
         "company": {
@@ -19,6 +25,10 @@
         "privacy": {
             "title": "Kebijakan Privasi",
             "description": "Bagaimana kami melindungi data dan privasi Anda."
+        },
+        "howWeWork": {
+            "title": "Proses Kerja Kami",
+            "description": "Tahapan terstruktur dari konsultasi awal hingga dukungan berkelanjutan."
         }
     },
     "ictSolutionsSubMenu": {
@@ -81,10 +91,10 @@
     "homePage": {
         "hero": {
             "slide1": {
-                "headline": "Merintis Solusi ICT & IoT Masa Depan",
-                "subheadline": "Kami adalah Micro Padma Nusantara, memberdayakan bisnis dengan teknologi inovatif untuk dunia yang terhubung dan cerdas.",
-                "cta1": "Jelajahi Solusi Kami",
-                "cta2": "Dapatkan Penawaran"
+                "headline": "Solusi Digital Terintegrasi untuk Bisnis yang Terus Berkembang",
+                "subheadline": "Pengembangan website, aplikasi, sistem bisnis, ICT, dan IoT untuk mendukung efisiensi operasional dan transformasi digital perusahaan Anda.",
+                "cta1": "Konsultasikan Proyek Anda",
+                "cta2": "Lihat Solusi Kami"
             },
             "slide2": {
                 "headline": "Sederhanakan Proses. Maksimalkan Produktivitas",
@@ -158,8 +168,8 @@
             ]
         },
         "contact": {
-            "headline": "Apakah Anda Punya Proyek?",
-            "subheadline": "Kami Siap Membantu",
+            "headline": "Diskusikan Proyek Anda",
+            "subheadline": "Ceritakan kebutuhan bisnis Anda—tim kami siap membantu merancang solusi yang tepat.",
             "form": {
                 "name": "Nama Lengkap",
                 "namePlaceholder": "John Doe",
@@ -172,14 +182,14 @@
                 "industry": "Industri",
                 "industryPlaceholder": "Pilih industri",
                 "industryOptions": [
-                    "Teknologi",
-                    "Keuangan",
+                    "Konstruksi",
+                    "Travel & Pariwisata",
+                    "Perhotelan (Hospitality)",
+                    "Ritel",
+                    "Distribusi & Logistik",
+                    "Pendidikan",
                     "Kesehatan",
                     "Manufaktur",
-                    "Ritel",
-                    "Pendidikan",
-                    "Pemerintahan",
-                    "Nirlaba",
                     "Lainnya"
                 ],
                 "haveProject": "Apakah Anda Punya Proyek?",
@@ -194,7 +204,33 @@
                 "message": "Pesan Anda",
                 "messagePlaceholder": "Ceritakan tentang proyek Anda...",
                 "agreement": "Saya setuju untuk memberikan data pribadi saya kepada Micro Padma Nusantara dan telah membaca <a href='/id/about/privacy' class='underline' target='_blank'>Kebijakan Privasi</a>. Selanjutnya, saya bersedia dihubungi oleh Micro Padma Nusantara melalui media komunikasi pribadi saya sesuai dengan informasi yang saya berikan.",
-                "submit": "Mulai Transformasi Anda"
+                "submit": "Konsultasikan Proyek Anda",
+                "serviceRequired": "Layanan yang Dibutuhkan",
+                "servicePlaceholder": "Pilih layanan utama",
+                "serviceOptions": [
+                    "Pengembangan Website",
+                    "Custom Software & Aplikasi",
+                    "Sistem Bisnis (ERP / CRM / POS)",
+                    "Solusi ICT & IoT",
+                    "Konsultasi & Audit Digital"
+                ],
+                "budget": "Estimasi Anggaran (Opsional)",
+                "budgetPlaceholder": "Pilih rentang anggaran (opsional)",
+                "budgetOptions": [
+                    "< Rp 25 Juta",
+                    "Rp 25 Juta – Rp 75 Juta",
+                    "Rp 75 Juta – Rp 200 Juta",
+                    "> Rp 200 Juta",
+                    "Perlu Diskusi"
+                ],
+                "timeline": "Target Waktu (Opsional)",
+                "timelinePlaceholder": "Pilih target waktu (opsional)",
+                "timelineOptions": [
+                    "Segera (< 1 bulan)",
+                    "1 – 3 bulan",
+                    "3 – 6 bulan",
+                    "Masih tahap eksplorasi"
+                ]
             }
         }
     },
@@ -613,7 +649,7 @@
             "subheadline": "Punya pertanyaan, proyek, atau hanya ingin menyapa? Kami ingin mendengar dari Anda. Isi formulir di bawah ini dan tim kami akan segera menghubungi Anda."
         }
     },
-     "brochurePage": {
+    "brochurePage": {
         "breadcrumb": "Brosur",
         "hero": {
             "title": "Temukan Inovasi Kami",
@@ -825,5 +861,141 @@
             "description": "Setiap tantangan adalah peluang untuk inovasi. Mari diskusikan bagaimana kami dapat menyesuaikan solusi untuk kebutuhan bisnis unik Anda.",
             "button": "Hubungi Ahli Kami"
         }
+    },
+    "industriesPage": {
+        "breadcrumb": "Industri",
+        "badge": "SOLUSI BERBASIS INDUSTRI",
+        "title": "Solusi Digital yang Dirancang untuk Tantangan Industri Anda",
+        "description": "Setiap sektor memiliki alur kerja dan hambatan operasional yang berbeda. Kami membantu perusahaan membangun sistem yang benar-benar terpakai di lapangan.",
+        "ctaPrimary": "Konsultasikan Kebutuhan Industri Anda",
+        "ctaDemo": "Minta Demo Sistem",
+        "deliverablesLabel": "Cakupan Solusi Utama:",
+        "problemLabel": "Tantangan Umum:",
+        "items": [
+            {
+                "id": "construction",
+                "name": "Konstruksi",
+                "tagline": "Kontrol proyek, dokumen, dan progres lapangan secara terpusat.",
+                "problem": "Pelaporan progres proyek masih tersebar di chat/spreadsheet sehingga manajemen sulit memantau realisasi lapangan dan dokumen tender.",
+                "solution": "Website profil perusahaan yang kredibel disertai sistem manajemen proyek, katalog portofolio, manajemen dokumen, serta dashboard operasional.",
+                "deliverables": [
+                    "Website Profil Perusahaan & Katalog Proyek",
+                    "Manajemen Dokumen & Kontrak",
+                    "Monitoring Progres Pekerjaan",
+                    "Dashboard Operasional Proyek"
+                ]
+            },
+            {
+                "id": "travel",
+                "name": "Travel & Pariwisata",
+                "tagline": "Tingkatkan pemesanan langsung dan kelola pelanggan secara otomatis.",
+                "problem": "Ketergantungan tinggi pada OTA dan pencatatan reservasi manual membuat margin tergerus dan follow-up pelanggan lambat.",
+                "solution": "Platform booking online terintegrasi sistem reservasi dan CRM untuk mengelola paket wisata, jadwal keberangkatan, dan retensi pelanggan.",
+                "deliverables": [
+                    "Website & Engine Booking Online",
+                    "Sistem Reservasi & Jadwal Paket",
+                    "CRM Pelanggan & Otomasi Follow-up",
+                    "Integrasi Pembayaran Digital"
+                ]
+            },
+            {
+                "id": "hospitality",
+                "name": "Perhotelan (Hospitality)",
+                "tagline": "Operasional hotel lebih rapi dari reservasi hingga layanan tamu.",
+                "problem": "Sinkronisasi ketersediaan kamar, check-in/out, dan pelaporan okupansi antar departemen sering memakan waktu.",
+                "solution": "Sistem manajemen hotel terpadu dengan modul reservasi langsung, pengelolaan kamar, billing, dan laporan okupansi real-time.",
+                "deliverables": [
+                    "Sistem Manajemen Hotel (PMS)",
+                    "Direct Booking Website",
+                    "Manajemen Kamar & Housekeeping",
+                    "Laporan Okupansi & Pendapatan"
+                ]
+            },
+            {
+                "id": "retail",
+                "name": "Ritel",
+                "tagline": "Satukan kasir, stok multi-cabang, dan loyalitas pelanggan.",
+                "problem": "Selisih stok antara gudang dan toko serta data penjualan yang tidak real-time menghambat keputusan pengadaan barang.",
+                "solution": "Sistem POS modern terhubung langsung dengan manajemen inventori dan CRM untuk memantau penjualan serta pergerakan stok secara akurat.",
+                "deliverables": [
+                    "Point of Sale (POS) Multi-Cabang",
+                    "Manajemen Inventori Real-Time",
+                    "CRM & Program Loyalitas Pelanggan",
+                    "Analitik Produk Terlaris"
+                ]
+            },
+            {
+                "id": "distribution",
+                "name": "Distribusi",
+                "tagline": "Kendalikan rantai pasok, stok gudang, dan pengiriman B2B.",
+                "problem": "Pemesanan dari sales lapangan, stok gudang, dan penagihan sering tidak sinkron sehingga terjadi keterlambatan pengiriman.",
+                "solution": "Sistem ERP & Supply Chain Management (SCM) yang menghubungkan pengadaan, manajemen gudang, armada pengiriman, dan faktur B2B.",
+                "deliverables": [
+                    "Sistem ERP & SCM Terintegrasi",
+                    "Manajemen Gudang & Batch Stok",
+                    "Portal Order B2B & Sales Lapangan",
+                    "Pelacakan Pengiriman & Penagihan"
+                ]
+            },
+            {
+                "id": "education",
+                "name": "Pendidikan",
+                "tagline": "Modernisasi administrasi sekolah dan pengalaman belajar digital.",
+                "problem": "Administrasi akademik, absensi, pembayaran SPP, dan materi belajar sering terpisah di berbagai aplikasi.",
+                "solution": "Platform manajemen sekolah dan Learning Management System (LMS) terpadu untuk siswa, guru, orang tua, dan manajemen yayasan.",
+                "deliverables": [
+                    "Sistem Informasi Manajemen Sekolah",
+                    "Platform Pembelajaran (LMS)",
+                    "Portal Orang Tua & Pembayaran Digital",
+                    "Dashboard Akademik & Presensi"
+                ]
+            }
+        ]
+    },
+    "howWeWorkPage": {
+        "breadcrumb": "Proses Kerja",
+        "badge": "METODOLOGI PROYEK",
+        "title": "Bagaimana Kami Bekerja Bersama Klien B2B",
+        "description": "Setiap proyek dijalankan dengan tahapan terstruktur, komunikasi transparan, dan fokus pada hasil operasional yang dapat diukur.",
+        "ctaTitle": "Siap Memulai Tahap Discovery untuk Proyek Anda?",
+        "ctaDescription": "Jadwalkan sesi konsultasi awal bersama tim kami untuk memetakan kebutuhan, ruang lingkup, dan estimasi implementasi.",
+        "ctaButton": "Konsultasikan Proyek Anda",
+        "steps": [
+            {
+                "step": "01",
+                "title": "Discovery & Consultation",
+                "description": "Memahami model bisnis, hambatan operasional, target pengguna, dan tujuan bisnis yang ingin dicapai."
+            },
+            {
+                "step": "02",
+                "title": "Requirement Analysis",
+                "description": "Memetakan kebutuhan fungsional, integrasi sistem yang sudah ada, alur data, serta prioritas fitur."
+            },
+            {
+                "step": "03",
+                "title": "Solution Planning",
+                "description": "Menyusun arsitektur sistem, UI/UX wireframe, rencana implementasi bertahap, serta estimasi waktu dan biaya."
+            },
+            {
+                "step": "04",
+                "title": "Design & Development",
+                "description": "Pengembangan website, aplikasi, sistem bisnis, atau perangkat IoT secara iteratif dengan demo berkala."
+            },
+            {
+                "step": "05",
+                "title": "Testing & Quality Assurance",
+                "description": "Pengujian fungsionalitas, keamanan, performa mobile, dan User Acceptance Testing (UAT) bersama tim Anda."
+            },
+            {
+                "step": "06",
+                "title": "Deployment",
+                "description": "Peluncuran ke lingkungan produksi dengan konfigurasi server, domain, SSL, SEO teknis, dan pelatihan pengguna."
+            },
+            {
+                "step": "07",
+                "title": "Support & Maintenance",
+                "description": "Pemantauan pasca-peluncuran, pemeliharaan sistem, pembaruan keamanan, dan pengembangan lanjutan sesuai pertumbuhan bisnis."
+            }
+        ]
     }
 }

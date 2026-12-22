@@ -7,11 +7,20 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 const DATABASE_NAME = 'mpn_cms';
 const COLLECTION_NAME = 'investor_resources';
 
+export type InvestorResourceDoc = {
+  title: string;
+  lang: string;
+  fileData: string;
+  fileName: string;
+  fileSize: number;
+  createdAt: string;
+};
+
 export async function getInvestorResources() {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const resources = await db.collection(COLLECTION_NAME).find({}).sort({ createdAt: -1 }).toArray();
+    const resources = await db.collection<InvestorResourceDoc>(COLLECTION_NAME).find({}).sort({ createdAt: -1 }).toArray();
     return resources.map(item => ({
       ...item,
       _id: item._id.toString(),
@@ -55,7 +64,7 @@ export async function createInvestorResource(formData: FormData) {
     createdAt: new Date().toISOString(),
   });
 
-  revalidateTag('investor-resources');
+  revalidateTag('investor-resources', 'max');
   revalidatePath('/[lang]/investor', 'page');
   revalidatePath('/cms/investor-relations');
 }
@@ -65,7 +74,7 @@ export async function deleteInvestorResource(id: string) {
   const db = client.db(DATABASE_NAME);
   await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
   
-  revalidateTag('investor-resources');
+  revalidateTag('investor-resources', 'max');
   revalidatePath('/[lang]/investor', 'page');
   revalidatePath('/cms/investor-relations');
 }
@@ -74,7 +83,7 @@ export async function getLatestInvestorResource(lang: string) {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const resource = await db.collection(COLLECTION_NAME)
+    const resource = await db.collection<InvestorResourceDoc>(COLLECTION_NAME)
       .findOne({ lang }, { sort: { createdAt: -1 } });
     
     if (!resource) return null;
@@ -92,7 +101,7 @@ export async function getInvestorResourcesByLang(lang: string) {
   try {
     const client = await clientPromise;
     const db = client.db(DATABASE_NAME);
-    const resources = await db.collection(COLLECTION_NAME)
+    const resources = await db.collection<InvestorResourceDoc>(COLLECTION_NAME)
       .find({ lang })
       .sort({ createdAt: -1 })
       .toArray();

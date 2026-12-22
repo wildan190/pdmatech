@@ -19,12 +19,24 @@ type NewsDetailPageProps = {
 
 const baseUrl = 'https://mpnsolutions.my.id';
 
+type NewsDoc = {
+  slug: string;
+  lang: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  keywords?: string;
+  date: string;
+  tags?: string[];
+  image: string;
+};
+
 const getNewsDetail = (slug: string, lang: string) => unstable_cache(
   async () => {
     try {
       const client = await clientPromise;
       const db = client.db('mpn_cms');
-      const news = await db.collection('news').findOne({ slug, lang });
+      const news = await db.collection<NewsDoc>('news').findOne({ slug, lang });
       if (!news) return null;
       
       let imageSrc = news.image;

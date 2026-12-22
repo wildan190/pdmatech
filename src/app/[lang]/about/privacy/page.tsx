@@ -10,8 +10,8 @@ import { getDictionary } from "@/lib/dictionaries";
 const baseUrl = 'https://mpnsolutions.my.id';
 const path = '/about/privacy';
 
-export async function generateMetadata({ params }: { params: { lang: Locale } }): Promise<Metadata> {
-  const lang = params.lang;
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
   const pageDict = dictionary.privacyPage;
   const title = pageDict.breadcrumb;
@@ -55,8 +55,8 @@ export async function generateMetadata({ params }: { params: { lang: Locale } })
   };
 }
 
-export default async function PrivacyPage({ params }: { params: { lang: Locale }}) {
-  const lang = params.lang;
+export default async function PrivacyPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
   const pageDict = dictionary.privacyPage;
 

@@ -8,22 +8,19 @@ import Script from 'next/script';
 import CookieConsent from '@/components/shared/cookie-consent';
 import { Toaster } from '@/components/ui/toaster';
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import MobileConsultBar from '@/components/landing/mobile-consult-bar';
+
+import { buildLocalizedAlternates } from '@/lib/seo';
 
 const baseUrl = 'https://mpnsolutions.my.id';
 
-export async function generateMetadata({ params }: { params: { lang: Locale } }): Promise<Metadata> {
-  const canonicalUrl = `${baseUrl}/${params.lang}`;
-  const languages = i18n.locales.reduce<Record<string, string>>((acc, locale) => {
-    acc[locale] = `${baseUrl}/${locale}`;
-    return acc;
-  }, {});
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang: rawLang } = await params;
+  const lang = (i18n.locales.includes(rawLang as Locale) ? rawLang : i18n.defaultLocale) as Locale;
 
   return {
     metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: canonicalUrl,
-      languages,
-    },
+    alternates: buildLocalizedAlternates({ lang, path: '' }),
     other: {
       'llms': '/llms.txt',
     },
@@ -31,7 +28,7 @@ export async function generateMetadata({ params }: { params: { lang: Locale } })
 }
 
 export async function generateStaticParams() {
-    return i18n.locales.map(locale => ({ lang: locale }))
+  return i18n.locales.map((locale) => ({ lang: locale }));
 }
 
 export default async function LanguageLayout({
@@ -39,9 +36,11 @@ export default async function LanguageLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: Locale };
+  params: Promise<{ lang: string }>;
 }) {
-  const dictionary = await getDictionary(params.lang);
+  const { lang: rawLang } = await params;
+  const lang = (i18n.locales.includes(rawLang as Locale) ? rawLang : i18n.defaultLocale) as Locale;
+  const dictionary = await getDictionary(lang);
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
@@ -86,17 +85,20 @@ export default async function LanguageLayout({
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    url: `${baseUrl}/${params.lang}`,
+    url: `${baseUrl}/${lang}`,
     name: 'Micro Padma Nusantara',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${baseUrl}/${params.lang}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    }
+    inLanguage: lang,
   };
 
   return (
     <>
+      <Script
+        id="sync-html-lang"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang=${JSON.stringify(lang)};`,
+        }}
+      />
       <Script
         id="schema-markup"
         type="application/ld+json"
@@ -104,11 +106,17 @@ export default async function LanguageLayout({
           __html: JSON.stringify([localBusinessSchema, websiteSchema]),
         }}
       />
-      <Header dictionary={dictionary} lang={params.lang} />
+      <Header dictionary={dictionary} lang={lang} />
       {children}
       <WhatsAppButton dictionary={dictionary.whatsapp} />
-      <Footer dictionary={dictionary} lang={params.lang} />
-      <CookieConsent dictionary={dictionary} lang={params.lang} />
+      <div className="pb-16 md:pb-0">
+        <Footer dictionary={dictionary} lang={lang} />
+      </div>
+      <MobileConsultBar
+        lang={lang}
+        label={dictionary.navigation.consultCta || dictionary.navigation.contactUs}
+      />
+      <CookieConsent dictionary={dictionary} lang={lang} />
       <Toaster />
       <SpeedInsights />
     </>

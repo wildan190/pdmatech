@@ -47,7 +47,7 @@ export async function createNews(formData: FormData) {
     slug,
   });
 
-  revalidateTag('news');
+  revalidateTag('news', 'max');
   revalidatePath('/[lang]/insight/news', 'page');
   revalidatePath('/[lang]/insight/news/[slug]', 'page');
   revalidatePath('/cms/news');
@@ -58,7 +58,7 @@ export async function deleteNews(id: string) {
   const db = client.db(DATABASE_NAME);
   await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
   
-  revalidateTag('news');
+  revalidateTag('news', 'max');
   revalidatePath('/[lang]/insight/news', 'page');
   revalidatePath('/[lang]/insight/news/[slug]', 'page');
   revalidatePath('/cms/news');

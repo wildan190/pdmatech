@@ -49,13 +49,23 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   };
 }
 
+type NewsListDoc = {
+  slug: string;
+  lang: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  tags?: string[];
+  image: string;
+};
+
 const getCachedNews = (lang: string, query: string = '') => unstable_cache(
   async () => {
     try {
       const client = await clientPromise;
       const db = client.db('mpn_cms');
       
-      const filter: any = { lang };
+      const filter: Record<string, unknown> = { lang };
       if (query) {
         filter.$or = [
           { title: { $regex: query, $options: 'i' } },
@@ -63,9 +73,9 @@ const getCachedNews = (lang: string, query: string = '') => unstable_cache(
         ];
       }
 
-      const news = await db.collection('news')
+      const news = await db.collection<NewsListDoc>('news')
         .find(filter)
-        .project({ content: 0 }) 
+        .project<NewsListDoc & { _id: { toString(): string } }>({ content: 0 })
         .sort({ date: -1 })
         .limit(12)
         .toArray();

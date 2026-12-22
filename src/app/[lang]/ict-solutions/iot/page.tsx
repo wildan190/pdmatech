@@ -194,7 +194,7 @@ export default async function IotPage({ params }: { params: Promise<{ lang: Loca
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {servicesData.map((service) => {
                const image = PlaceHolderImages.find(p => p.id === service.imageId);
-               const serviceText = pageDict.applications[service.key as keyof typeof pageDict.applications];
+               const serviceText = pageDict.applications[service.key as keyof typeof pageDict.applications] as { title: string; description: string };
                return(
               <Card key={service.key} className="group overflow-hidden flex flex-col">
                   <div className="relative h-48 w-full overflow-hidden">

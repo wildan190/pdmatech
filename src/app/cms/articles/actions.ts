@@ -47,7 +47,7 @@ export async function createArticle(formData: FormData) {
     slug,
   });
 
-  revalidateTag('articles');
+  revalidateTag('articles', 'max');
   revalidatePath('/[lang]/insight/article', 'page');
   revalidatePath('/[lang]/insight/article/[slug]', 'page');
   revalidatePath('/cms/articles');
@@ -89,7 +89,7 @@ export async function updateArticle(formData: FormData) {
     { $set: updatePayload }
   );
 
-  revalidateTag('articles');
+  revalidateTag('articles', 'max');
   revalidatePath('/[lang]/insight/article', 'page');
   revalidatePath('/[lang]/insight/article/[slug]', 'page');
   revalidatePath('/cms/articles');
@@ -100,7 +100,7 @@ export async function deleteArticle(id: string) {
   const db = client.db(DATABASE_NAME);
   await db.collection(COLLECTION_NAME).deleteOne({ _id: new ObjectId(id) });
   
-  revalidateTag('articles');
+  revalidateTag('articles', 'max');
   revalidatePath('/[lang]/insight/article', 'page');
   revalidatePath('/[lang]/insight/article/[slug]', 'page');
   revalidatePath('/cms/articles');

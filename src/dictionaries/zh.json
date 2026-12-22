@@ -1,11 +1,17 @@
-
 {
     "navigation": {
         "aboutUs": "关于我们",
         "ictSolutions": "ICT 解决方案",
         "program": "程序",
         "insight": "洞见",
-        "contactUs": "联系我们"
+        "contactUs": "联系我们",
+        "home": "首页",
+        "solutions": "解决方案",
+        "industries": "行业方案",
+        "portfolio": "成功案例",
+        "insights": "洞见",
+        "howWeWork": "合作流程",
+        "consultCta": "咨询您的项目"
     },
     "aboutUsSubMenu": {
         "company": {
@@ -19,6 +25,10 @@
         "privacy": {
             "title": "隐私政策",
             "description": "我们如何保护您的数据和隐私。"
+        },
+        "howWeWork": {
+            "title": "合作流程",
+            "description": "从需求调研到上线运维的标准化交付流程。"
         }
     },
     "ictSolutionsSubMenu": {
@@ -81,10 +91,10 @@
     "homePage": {
         "hero": {
             "slide1": {
-                "headline": "开创面向未来的 ICT 和物联网解决方案",
-                "subheadline": "我们是 Micro Padma Nusantara，通过创新技术为企业赋能，共创一个互联和智能的世界。",
-                "cta1": "探索我们的解决方案",
-                "cta2": "获取报价"
+                "headline": "为企业发展打造专业数字化解决方案",
+                "subheadline": "提供网站开发、定制软件、企业管理系统、ICT及物联网解决方案，助力企业提升运营效率。",
+                "cta1": "咨询您的项目",
+                "cta2": "查看我们的解决方案"
             },
             "slide2": {
                 "headline": "简化流程，最大化生产力",
@@ -158,8 +168,8 @@
             ]
         },
         "contact": {
-            "headline": "您有项目吗？",
-            "subheadline": "我们随时准备提供帮助",
+            "headline": "咨询您的项目",
+            "subheadline": "告诉我们您的业务需求，我们的团队将为您量身定制数字化解决方案。",
             "form": {
                 "name": "全名",
                 "namePlaceholder": "张三",
@@ -174,7 +184,44 @@
                 "message": "您的留言",
                 "messagePlaceholder": "告诉我们您的项目详情...",
                 "agreement": "我同意向 Micro Padma Nusantara 提供我的个人数据，并已阅读<a href='/zh/about/privacy' class='underline' target='_blank'>隐私政策</a>。此外，我愿意 Micro Padma Nusantara 通过我提供的信息与我联系。",
-                "submit": "开始您的转型"
+                "submit": "咨询您的项目",
+                "industryOptions": [
+                    "建筑工程",
+                    "旅游与出行",
+                    "酒店服务",
+                    "零售业",
+                    "分销与物流",
+                    "教育行业",
+                    "医疗健康",
+                    "制造业",
+                    "其他"
+                ],
+                "serviceRequired": "所需服务",
+                "servicePlaceholder": "选择主要服务",
+                "serviceOptions": [
+                    "网站开发",
+                    "定制软件与应用",
+                    "企业管理系统 (ERP / CRM / POS)",
+                    "ICT 与物联网解决方案",
+                    "数字化咨询与审计"
+                ],
+                "budget": "预算范围（可选）",
+                "budgetPlaceholder": "选择预算范围（可选）",
+                "budgetOptions": [
+                    "< $2,000",
+                    "$2,000 – $5,000",
+                    "$5,000 – $15,000",
+                    "> $15,000",
+                    "待沟通"
+                ],
+                "timeline": "预期周期（可选）",
+                "timelinePlaceholder": "选择预期周期（可选）",
+                "timelineOptions": [
+                    "加急（1个月内）",
+                    "1 – 3个月",
+                    "3 – 6个月",
+                    "初步了解"
+                ]
             }
         }
     },
@@ -805,5 +852,141 @@
             "description": "每一个挑战都是创新的机遇。让我们讨论如何为您的独特业务需求量身定制解决方案。",
             "button": "联系我们的专家"
         }
+    },
+    "industriesPage": {
+        "breadcrumb": "行业方案",
+        "badge": "行业数字化方案",
+        "title": "针对不同行业痛点打造的数字化解决方案",
+        "description": "不同行业有着截然不同的业务流程与管理难点。我们帮助企业构建真正落地、可量化的业务系统。",
+        "ctaPrimary": "咨询您的行业方案",
+        "ctaDemo": "预约系统演示",
+        "deliverablesLabel": "核心交付内容：",
+        "problemLabel": "常见业务痛点：",
+        "items": [
+            {
+                "id": "construction",
+                "name": "建筑工程",
+                "tagline": "集中管控项目进度、工程文档与现场运营。",
+                "problem": "项目进度分散在聊天软件和表格中，管理层难以实时掌握施工进展与招投标文档。",
+                "solution": "打造专业企业官网与项目展示系统，结合文档管理、工程进度监控与运营数据看板。",
+                "deliverables": [
+                    "企业官网与工程案例库",
+                    "文档与合同管理系统",
+                    "工程进度监控",
+                    "项目运营数据看板"
+                ]
+            },
+            {
+                "id": "travel",
+                "name": "旅游与出行",
+                "tagline": "提升官网直订率，自动化管理客户跟进。",
+                "problem": "过度依赖第三方平台及人工登记订单，导致利润空间受限且客户响应滞后。",
+                "solution": "构建集在线预订、行程排期与 CRM 于一体的旅游数字化平台，提升直订转化与复购。",
+                "deliverables": [
+                    "在线预订官网与系统",
+                    "行程与资源排期管理",
+                    "客户 CRM 与自动跟进",
+                    "在线支付集成"
+                ]
+            },
+            {
+                "id": "hospitality",
+                "name": "酒店服务",
+                "tagline": "打通从客房预订到前后台协同的酒店运营流程。",
+                "problem": "房态同步、入住登记、客房服务与营收报表跨部门协作耗时费力。",
+                "solution": "提供一体化的酒店管理系统（PMS），集成直订引擎、房态管理、账务结算与实时入住率分析。",
+                "deliverables": [
+                    "酒店管理系统 (PMS)",
+                    "官网直订引擎",
+                    "客房与保洁协同",
+                    "入住率与营收报表"
+                ]
+            },
+            {
+                "id": "retail",
+                "name": "零售业",
+                "tagline": "统一收银、多门店库存与会员忠诚度管理。",
+                "problem": "门店与仓库库存不同步、销售数据滞后，影响补货效率与资金周转。",
+                "solution": "部署现代 POS 收银系统并直连实时库存与 CRM，精准掌握销售趋势与会员复购。",
+                "deliverables": [
+                    "多门店 POS 收银系统",
+                    "实时库存管理",
+                    "CRM 与会员积分体系",
+                    "畅销品与毛利分析"
+                ]
+            },
+            {
+                "id": "distribution",
+                "name": "分销与物流",
+                "tagline": "全面掌控供应链、仓储批次与 B2B 配送。",
+                "problem": "外勤订单、仓库库存与财务开票脱节，容易造成错单漏发与回款延迟。",
+                "solution": "实施集成化 ERP 与供应链管理系统（SCM），打通采购、仓储批次、配送跟踪与 B2B 对账。",
+                "deliverables": [
+                    "一体化 ERP 与 SCM 系统",
+                    "仓储与批次库存管理",
+                    "B2B 订货门户与业务员端",
+                    "配送追踪与账单管理"
+                ]
+            },
+            {
+                "id": "education",
+                "name": "教育行业",
+                "tagline": "推进校园教务管理与在线学习平台现代化。",
+                "problem": "教务考勤、学费管理与教学资源往往分散在多个互不连通的工具中。",
+                "solution": "构建统一的学校管理系统与在线学习平台（LMS），连接校方、教师、学生与家长。",
+                "deliverables": [
+                    "学校综合管理系统",
+                    "在线学习平台 (LMS)",
+                    "家长门户与缴费系统",
+                    "教务与考勤数据看板"
+                ]
+            }
+        ]
+    },
+    "howWeWorkPage": {
+        "breadcrumb": "合作流程",
+        "badge": "项目交付体系",
+        "title": "我们如何与企业客户高效协作",
+        "description": "每个项目均采用清晰透明的阶段化交付流程，降低实施风险并确保业务目标顺利落地。",
+        "ctaTitle": "准备开启您的项目需求沟通吗？",
+        "ctaDescription": "预约我们的顾问团队进行初步沟通，共同梳理业务需求、实施范围与交付计划。",
+        "ctaButton": "咨询您的项目",
+        "steps": [
+            {
+                "step": "01",
+                "title": "Discovery & Consultation",
+                "description": "深入了解您的商业模式、运营痛点、目标用户及核心业务目标。"
+            },
+            {
+                "step": "02",
+                "title": "Requirement Analysis",
+                "description": "梳理功能需求、现有系统集成接口、数据流转与功能优先级。"
+            },
+            {
+                "step": "03",
+                "title": "Solution Planning",
+                "description": "制定系统架构、UI/UX 原型设计、分阶段实施计划与周期预算评估。"
+            },
+            {
+                "step": "04",
+                "title": "Design & Development",
+                "description": "敏捷迭代开发网站、定制软件、业务系统或物联网方案，并定期演示确认。"
+            },
+            {
+                "step": "05",
+                "title": "Testing & Quality Assurance",
+                "description": "执行功能测试、安全检测、移动端性能优化及用户验收测试（UAT）。"
+            },
+            {
+                "step": "06",
+                "title": "Deployment",
+                "description": "完成生产环境部署、域名与 SSL 配置、技术 SEO 优化及团队使用培训。"
+            },
+            {
+                "step": "07",
+                "title": "Support & Maintenance",
+                "description": "提供上线后监控、系统维护、安全更新以及伴随业务增长的持续迭代支持。"
+            }
+        ]
     }
 }

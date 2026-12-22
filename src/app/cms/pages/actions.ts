@@ -81,7 +81,7 @@ export async function createPage(formData: FormData) {
       updatedAt: new Date().toISOString(),
     });
 
-    revalidateTag('custom-pages');
+    revalidateTag('custom-pages', 'max');
     revalidatePath('/', 'layout');
     return { success: true };
   } catch (error: any) {
@@ -126,7 +126,7 @@ export async function updatePage(id: string, formData: FormData) {
       }
     );
 
-    revalidateTag('custom-pages');
+    revalidateTag('custom-pages', 'max');
     revalidatePath('/', 'layout');
     revalidatePath(`/[lang]/p/${slug}`, 'page');
     return { success: true };
@@ -143,7 +143,7 @@ export async function deletePage(id: string) {
     // Explicitly targeting only pages collection
     await db.collection('pages').deleteOne({ _id: new ObjectId(id) });
     
-    revalidateTag('custom-pages');
+    revalidateTag('custom-pages', 'max');
     revalidatePath('/', 'layout');
     return { success: true };
   } catch (error) {

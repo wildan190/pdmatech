@@ -49,7 +49,7 @@ export async function createJob(formData: FormData) {
     createdAt: new Date().toISOString(),
   });
 
-  revalidateTag('jobs');
+  revalidateTag('jobs', 'max');
   revalidatePath('/[lang]/career', 'page');
   revalidatePath('/cms/career');
 }
@@ -58,7 +58,7 @@ export async function deleteJob(id: string) {
   const client = await clientPromise;
   const db = client.db(DATABASE_NAME);
   await db.collection(JOBS_COLLECTION).deleteOne({ _id: new ObjectId(id) });
-  revalidateTag('jobs');
+  revalidateTag('jobs', 'max');
   revalidatePath('/[lang]/career', 'page');
 }
 

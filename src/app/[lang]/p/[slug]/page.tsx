@@ -25,12 +25,21 @@ type CustomPageProps = {
 
 const baseUrl = 'https://mpnsolutions.my.id';
 
+type CustomPageDoc = {
+  slug: string;
+  lang: string;
+  title: string;
+  description?: string;
+  hideNavbar?: boolean;
+  sections?: Array<{ type: string; data: any }>;
+};
+
 const getPageDetail = (slug: string, lang: string) => unstable_cache(
   async () => {
     try {
       const client = await clientPromise;
       const db = client.db('mpn_cms');
-      const page = await db.collection('pages').findOne({ slug, lang });
+      const page = await db.collection<CustomPageDoc>('pages').findOne({ slug, lang });
       if (!page) return null;
       
       const resolvedSections = [];

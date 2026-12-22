@@ -32,13 +32,13 @@ export default function CareerManagement() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [description, setDescription] = useState('');
 
-  const editorConfig = useMemo(() => ({
+  const editorConfig = useMemo<Record<string, unknown>>(() => ({
     readonly: false,
     placeholder: 'Write the job description and requirements...',
     height: 350,
-    toolbarButtonSize: 'middle' as const,
-    buttons: ['bold', 'italic', 'underline', '|', 'ul', 'ol', '|', 'font', 'fontsize', 'brush', 'paragraph', '|', 'table', 'link', '|', 'undo', 'redo'] as const
-  }) as DeepPartial<Jodit['options']>, []);
+    toolbarButtonSize: 'middle',
+    buttons: ['bold', 'italic', 'underline', '|', 'ul', 'ol', '|', 'font', 'fontsize', 'brush', 'paragraph', '|', 'table', 'link', '|', 'undo', 'redo']
+  }), []);
 
   useEffect(() => {
     loadData();
