@@ -4,11 +4,11 @@ import { Metadata } from 'next';
 import WhatsAppButton from '@/components/landing/whatsapp-button';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
-import Script from 'next/script';
 import CookieConsent from '@/components/shared/cookie-consent';
 import { Toaster } from '@/components/ui/toaster';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import MobileConsultBar from '@/components/landing/mobile-consult-bar';
+import HtmlLangSync from '@/components/shared/html-lang-sync';
 
 import { buildLocalizedAlternates } from '@/lib/seo';
 
@@ -43,7 +43,6 @@ export default async function LanguageLayout({
   const dictionary = await getDictionary(lang);
 
   const localBusinessSchema = {
-    '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Micro Padma Nusantara',
     description: 'Leading provider of innovative ICT and IoT solutions to empower businesses in the digital era.',
@@ -83,27 +82,25 @@ export default async function LanguageLayout({
   };
 
   const websiteSchema = {
-    '@context': 'https://schema.org',
     '@type': 'WebSite',
     url: `${baseUrl}/${lang}`,
     name: 'Micro Padma Nusantara',
     inLanguage: lang,
   };
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [localBusinessSchema, websiteSchema],
+  };
+
   return (
     <>
-      <Script
-        id="sync-html-lang"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(lang)};`,
-        }}
-      />
-      <Script
+      <HtmlLangSync lang={lang} />
+      <script
         id="schema-markup"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([localBusinessSchema, websiteSchema]),
+          __html: JSON.stringify(structuredData),
         }}
       />
       <Header dictionary={dictionary} lang={lang} />

@@ -57,11 +57,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}>
       <head>
         <link rel="sitemap" href="/sitemap.xml" />
       </head>
-      <body className="font-body antialiased">
+      <body suppressHydrationWarning className="font-body antialiased">
         {children}
       </body>
     </html>
