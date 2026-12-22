@@ -128,7 +128,7 @@ const portfolioData = [
   {
     name: "Communic 8 Agency",
     company: "PT. Communic 8",
-    url: "https://communic8agency.com",
+    url: "https://communic8.id",
     imageId: "portfolio-communic8"
   },
   {
