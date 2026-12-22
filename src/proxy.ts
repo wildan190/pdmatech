@@ -19,7 +19,7 @@ function getLocale(request: NextRequest): string | undefined {
   }
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hostname = request.headers.get('host') || '';
 
