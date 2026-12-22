@@ -84,7 +84,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
         },
         contactPoint: {
             '@type': 'ContactPoint',
-            telephone: '+62811144793',
+            telephone: '+628175200116',
             contactType: 'Customer Service',
             email: 'micropadmanusantara@gmail.com'
         },

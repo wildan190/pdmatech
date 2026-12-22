@@ -117,7 +117,7 @@ export default async function Website1JtPage({ params }: { params: Promise<{ lan
     },
   ];
 
-  const ctaWhatsappUrl = `https://wa.me/62811144793?text=${encodeURIComponent(pageDict.cta.whatsappMessage)}`;
+  const ctaWhatsappUrl = `https://wa.me/628175200116?text=${encodeURIComponent(pageDict.cta.whatsappMessage)}`;
   const canonicalUrl = `${baseUrl}/${lang}${path}`;
   const imageUrl = `${baseUrl}/assets/img/cover.png`;
 

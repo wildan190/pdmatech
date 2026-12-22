@@ -15,7 +15,7 @@ const WhatsAppButton = ({ dictionary }: WhatsAppButtonProps) => {
       size="icon"
       className="fixed bottom-6 right-6 h-16 w-16 rounded-full bg-green-500 hover:bg-green-600 shadow-lg z-50 p-3"
     >
-      <Link href="https://wa.me/62811144793" target="_blank" rel="noopener noreferrer">
+      <Link href="https://wa.me/628175200116" target="_blank" rel="noopener noreferrer">
         <Image
           src="/assets/svg/whatsapp.svg"
           alt={dictionary.contactUs}

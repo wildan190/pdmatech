@@ -47,7 +47,7 @@ export default async function LanguageLayout({
     name: 'Micro Padma Nusantara',
     description: 'Leading provider of innovative ICT and IoT solutions to empower businesses in the digital era.',
     url: baseUrl,
-    telephone: '+62811144793',
+    telephone: '+628175200116',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Jl. Profesor Dr. Insinyur Soetami, Kp. Malangnengah, Cijoro Pasir',
@@ -71,7 +71,7 @@ export default async function LanguageLayout({
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+62811144793',
+      telephone: '+628175200116',
       contactType: 'Customer Service',
       email: 'micropadmanusantara@gmail.com'
     },

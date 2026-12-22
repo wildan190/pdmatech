@@ -110,7 +110,7 @@ const Footer = ({ dictionary, lang }: FooterProps) => {
                 </li>
                  <li className="flex items-start gap-3 justify-center md:justify-start">
                     <Phone className="h-4 w-4 mt-1 shrink-0 text-primary" />
-                    <a href="tel:+62811144793" className="hover:text-primary transition-colors">+62811144793</a>
+                    <a href="tel:+628175200116" className="hover:text-primary transition-colors">+628175200116</a>
                 </li>
             </ul>
           </div>
